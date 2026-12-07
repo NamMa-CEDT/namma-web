@@ -1,7 +1,7 @@
 import type { RiskTier, StationSummary } from "../api/types";
 import { copy } from "../copy";
 
-export type TierKey = RiskTier | "unknown";
+export type TierKey = RiskTier | "unknown" | "stale";
 
 export interface TierInfo {
   key: TierKey;
@@ -12,17 +12,22 @@ export interface TierInfo {
 
 // Colours and shapes live in CSS (nm-badge--{tier}, nm-shape--{tier}, nm-pin--{tier}), from the
 // NamMa design system tokens. A tier always shows its word and its shape, never colour alone.
-const RANK: Record<TierKey, number> = { unknown: -1, normal: 0, watch: 1, warning: 2, danger: 3 };
+const RANK: Record<TierKey, number> = { stale: -1, unknown: -1, normal: 0, watch: 1, warning: 2, danger: 3 };
 
-export const TIER_ORDER: TierKey[] = ["danger", "warning", "watch", "normal", "unknown"];
+export const TIER_ORDER: TierKey[] = ["danger", "warning", "watch", "normal", "stale", "unknown"];
 
 export function tierInfo(key: TierKey): TierInfo {
   return { key, ...copy.tier[key], rank: RANK[key] };
 }
 
-/** A station with no risk row is "unknown", never "normal" (don't imply safety without data). */
-export function stationTier(s: Pick<StationSummary, "risk">): TierKey {
-  return s.risk?.tier ?? "unknown";
+// The backend's limit (agent/risk.py FRESH_HOURS): past it a station gets no risk tier.
+const STALE_TIER_MS = 6 * 60 * 60_000;
+
+/** A station with no tier is "stale" when its reading is old, else "unknown". Never "normal": no data, no safety. */
+export function stationTier(s: Pick<StationSummary, "risk"> & Partial<Pick<StationSummary, "latest">>): TierKey {
+  if (s.risk) return s.risk.tier;
+  const ts = s.latest?.ts;
+  return ts && Date.now() - new Date(ts).getTime() > STALE_TIER_MS ? "stale" : "unknown";
 }
 
 /**

@@ -28,9 +28,9 @@ export interface MapArea {
 
 const CREDIT = "น้ำท่วม: GISTDA · ขอบเขต: กรมแผนที่ทหาร/OCHA";
 // Esri's English place names over the imagery until our Thai tambon names take over (ALL_LABELS_ZOOM).
-// Tambon names: the flooded ones from zoom 10, every one from 12 (all of them at 10 is a wall of labels).
-const FLOODED_LABELS_ZOOM = 10;
-const ALL_LABELS_ZOOM = 12;
+// Tambon names: the flooded ones from zoom 12, every one from 13 (any lower, the small tambons' names pile up).
+const FLOODED_LABELS_ZOOM = 12;
+const ALL_LABELS_ZOOM = 13;
 
 const FILL_OPACITY: Record<MapClass, number> = { many: 0.8, some: 0.65, few: 0.55, earlier: 0.7, none: 0 };
 

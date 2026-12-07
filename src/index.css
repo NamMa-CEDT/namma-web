@@ -372,9 +372,9 @@
 /* Web-only additions, not in the design system. */
 @layer components {
   /* A station with no risk row. Dashed ring, never "normal". */
-  .nm-shape--unknown { background: none; border: 1.5px dashed currentColor; border-radius: 50%; }
-  .nm-badge--unknown::before { background: none; border: 1.5px dashed currentColor; border-radius: 50%; }
-  .nm-badge--unknown { background: var(--surface-sunken); color: var(--ink-muted); }
+  .nm-shape--unknown, .nm-shape--stale { background: none; border: 1.5px dashed currentColor; border-radius: 50%; }
+  .nm-badge--unknown::before, .nm-badge--stale::before { background: none; border: 1.5px dashed currentColor; border-radius: 50%; }
+  .nm-badge--unknown, .nm-badge--stale { background: var(--surface-sunken); color: var(--ink-muted); }
   /* Header-sized button (44px tap target). */
   .nm-btn--sm { min-height: 44px; padding: 8px 16px; }
   /* Google sign-in: our button underneath, Google's own button invisible on top takes the click
@@ -408,7 +408,7 @@
   .nm-riverline__mark--watch { border-radius: 50%; background: var(--surface-raised); border: 3px solid var(--tier-watch); }
   .nm-riverline__mark--warning { width: 18px; background: var(--tier-warning); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .nm-riverline__mark--danger { width: 14px; height: 14px; border-radius: 2px; background: var(--tier-danger); box-shadow: 0 0 0 2px var(--bank); transform: translate(-50%, -50%) rotate(45deg); }
-  .nm-riverline__mark--unknown { border-radius: 50%; background: var(--surface-raised); border: 2px dashed var(--ink-muted); }
+  .nm-riverline__mark--unknown, .nm-riverline__mark--stale { border-radius: 50%; background: var(--surface-raised); border: 2px dashed var(--ink-muted); }
   /* Chat reply text: paragraphs, and "สิ่งที่ควรทำตอนนี้" with its bullets as a list (wrapped lines hang). */
   .nm-msg__block { margin: 0 0 var(--space-3); }
   .nm-msg__list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); }
@@ -573,7 +573,7 @@
   transform: rotate(45deg) scale(0.82);
   border-radius: 2px;
 }
-.nm-pin--unknown {
+.nm-pin--unknown, .nm-pin--stale {
   --pin-fill: var(--surface-raised);
   border: 2px dashed var(--ink-muted);
   border-radius: 50%;
@@ -605,4 +605,11 @@
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Light/dark change (lib/theme.ts): the old page fades into the new one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: ease-in-out;
 }

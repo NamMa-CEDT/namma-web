@@ -18,8 +18,14 @@ function readTheme(): Theme {
 
 function applyTheme(t: Theme): void {
   const root = document.documentElement;
-  if (t === "auto") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", t);
+  const swap = () => {
+    if (t === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", t);
+  };
+  // Cross-fade the whole page (timing in index.css). Older browsers and reduced motion switch at once.
+  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(swap);
+  } else swap();
   try {
     if (t === "auto") localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, t);

@@ -17,7 +17,7 @@ const LABEL_ALL_ZOOM = 10;
 const LABEL_MAIN_ZOOM = 9;
 /** Zoomed out to the whole country, calm pins shrink so the raised ones stand out among ~500. */
 const COUNTRY_ZOOM = 7;
-const CALM: TierKey[] = ["normal", "unknown"];
+const CALM: TierKey[] = ["normal", "unknown", "stale"];
 const CREDIT = "ข้อมูลน้ำ: ThaiWater (สสน.)";
 
 interface Props {
