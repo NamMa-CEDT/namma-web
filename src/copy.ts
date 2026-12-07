@@ -416,6 +416,7 @@ export const copy = {
     watch: { label: "เฝ้าระวัง", description: "น้ำกำลังขึ้น และห่างตลิ่งไม่ถึง 0.5 ม." },
     warning: { label: "เตือนภัย", description: "อาจถึงตลิ่งภายใน 6 ชม. หรือสถานีต้นน้ำล้นตลิ่งแล้ว" },
     danger: { label: "ล้นตลิ่ง", description: "ระดับน้ำสูงกว่าตลิ่งแล้ว" },
+    stale: { label: "ข้อมูลเก่า", description: "ไม่มีค่าใหม่เกิน 6 ชม. จึงไม่ประเมินความเสี่ยง" },
     unknown: { label: "ไม่ทราบ", description: "ข้อมูลไม่พอประเมิน" },
   },
 

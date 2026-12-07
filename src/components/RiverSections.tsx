@@ -16,6 +16,7 @@ const TILE: Record<TierKey, string> = {
   watch: "bg-tier-watch-soft",
   normal: "",
   unknown: "border border-dashed border-line-strong",
+  stale: "border border-dashed border-line-strong",
 };
 
 /** One channel cut across: grey land, blue water, and the water spreading over both banks once it is over them. */

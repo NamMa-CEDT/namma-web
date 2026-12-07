@@ -22,4 +22,5 @@ export const TIER_INK: Record<TierKey, string> = {
   watch: "text-tier-watch-ink",
   normal: "text-tier-normal-ink",
   unknown: "text-ink-muted",
+  stale: "text-ink-muted",
 };
